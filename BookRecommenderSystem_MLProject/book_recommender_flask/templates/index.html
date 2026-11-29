@@ -13,6 +13,9 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 
+    <script src="{{ url_for('static', filename='cover-fallback.js') }}"
+            defer></script>
+
 </head>
 
 
@@ -185,15 +188,8 @@
                          fetchpriority="high"
                          decoding="async"
                          data-fallback="{{ book.fallback_image }}"
-                         onerror="
-                         if (this.dataset.fallback) {
-                             this.src=this.dataset.fallback;
-                             this.dataset.fallback='';
-                         } else {
-                             this.onerror=null;
-                             this.src='https://placehold.co/600x900?text=No+Cover';
-                         }
-                         ">
+                         data-isbn="{{ book.isbn }}"
+                         data-title="{{ book.title }}">
 
 
                     <div class="image-overlay">
