@@ -156,6 +156,92 @@ body {
 
 }
 
+.hero h1 .typing-line {
+
+    width: max-content;
+
+    max-width: 0;
+
+    margin:
+        0
+        auto;
+
+    overflow: hidden;
+
+    border-right:
+        0.08em
+        solid
+        transparent;
+
+    white-space: nowrap;
+
+    text-align: left;
+
+}
+
+
+.hero h1 .typing-line-first {
+
+    color: #25242b;
+    font-size: 70px;
+
+    animation:
+        typing
+        1.5s
+        steps(13, end)
+        infinite,
+        blink-caret
+        0.75s
+        step-end
+        2;
+
+}
+
+
+.hero h1 .typing-line-second {
+    font-size: 70px;
+
+    animation:
+        typing
+        1.8s
+        steps(16, end)
+        1.6s
+        infinite,
+        blink-caret
+        0.6s
+        step-end
+        1.6s
+        3;
+
+}
+
+
+@keyframes typing {
+
+    from {
+        max-width: 0;
+    }
+
+    to {
+        max-width: 100%;
+    }
+
+}
+
+
+@keyframes blink-caret {
+
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: currentColor;
+    }
+
+}
+
 
 .hero-description {
 
@@ -509,20 +595,11 @@ body {
 
     height: 100%;
 
-    object-fit: cover;
+    object-fit: contain;
 
     transition:
         transform
         0.3s;
-
-}
-
-
-.book-card:hover
-.book-cover {
-
-    transform:
-        scale(1.04);
 
 }
 
@@ -923,6 +1000,23 @@ footer span {
                 2,
                 1fr
             );
+
+    }
+
+}
+
+
+@media (
+    prefers-reduced-motion: reduce
+) {
+
+    .hero h1 .typing-line {
+
+        max-width: none;
+
+        border-right: 0;
+
+        animation: none;
 
     }
 

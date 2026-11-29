@@ -48,10 +48,11 @@
 
 
     <h1>
-        Discover your
-        <span>next great read.</span>
+        <span class="typing-line typing-line-first">Discover your</span>
+        <span class="typing-line typing-line-second">next great read.</span>
     </h1>
 
+    <br> <br> <br>
 
     <p class="hero-description">
 
@@ -67,7 +68,6 @@
     <form method="POST"
           action="/"
           class="search-form">
-
 
         <div class="search-box">
 
@@ -181,10 +181,18 @@
                     <img src="{{ book.image }}"
                          alt="{{ book.title }}"
                          class="book-cover"
-
+                         loading="eager"
+                         fetchpriority="high"
+                         decoding="async"
+                         data-fallback="{{ book.fallback_image }}"
                          onerror="
-                         this.onerror=null;
-                         this.src='https://placehold.co/300x450?text=No+Cover';
+                         if (this.dataset.fallback) {
+                             this.src=this.dataset.fallback;
+                             this.dataset.fallback='';
+                         } else {
+                             this.onerror=null;
+                             this.src='https://placehold.co/600x900?text=No+Cover';
+                         }
                          ">
 
 

@@ -31,7 +31,7 @@ def _load_recommendation_data():
             isbn = row[0].strip()
             author = row[-6].strip()
             title = ",".join(row[1:-6]).strip()
-            books[isbn] = (title, author, row[-3])
+            books[isbn] = (title, author, row[-1])
 
     ratings = pd.read_csv(RATINGS_PATH, encoding="latin-1")
     ratings = ratings[ratings["Book-Rating"] > 0]
@@ -140,6 +140,19 @@ def home():
             for book in result:
 
                 isbn = str(book[0])
+                catalog_entry = BOOKS.get(isbn)
+                amazon_image = (
+                    catalog_entry[2] if catalog_entry else str(book[3] or "")
+                )
+                amazon_image = amazon_image.replace("http://", "https://")
+                amazon_image = amazon_image.replace(
+                    "https://images.amazon.com/",
+                    "https://images-na.ssl-images-amazon.com/",
+                )
+                open_library_image = (
+                    f"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg"
+                    "?default=false"
+                )
 
                 recommendations.append({
 
@@ -149,7 +162,8 @@ def home():
 
                     "author": book[2],
 
-                    "image": book[3],
+                    "image": amazon_image or open_library_image,
+                    "fallback_image": open_library_image if amazon_image else "",
 
                     "amazon_url":
                         f"https://www.amazon.com/dp/{isbn}"
