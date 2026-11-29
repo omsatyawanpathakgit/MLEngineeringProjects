@@ -188,13 +188,13 @@ body {
 
     animation:
         typing
-        1.5s
-        steps(13, end)
-        forwards,
+        7s
+        steps(30, end)
+        infinite,
         blink-caret
         0.75s
         step-end
-        2;
+        infinite;
 
 }
 
@@ -203,26 +203,29 @@ body {
 
     animation:
         typing
-        1.8s
-        steps(16, end)
-        1.6s
-        forwards,
+        7s
+        steps(31, end)
+        3.5s
+        infinite,
         blink-caret
         0.6s
         step-end
-        1.6s
-        3;
+        infinite;
 
 }
 
 
 @keyframes typing {
 
-    from {
+    0%,
+    8%,
+    92%,
+    to {
         max-width: 0;
     }
 
-    to {
+    42%,
+    58% {
         max-width: 100%;
     }
 
@@ -934,7 +937,9 @@ footer span {
 
         font-size: 48px;
 
-        letter-spacing: -2px;
+        line-height: 1.1;
+
+        letter-spacing: -1.5px;
 
     }
 
@@ -1000,6 +1005,40 @@ footer span {
                 2,
                 1fr
             );
+
+    }
+
+}
+
+
+@media (
+    max-width: 1100px
+) {
+
+    .hero h1 {
+
+        line-height: 1.1;
+
+        letter-spacing: -1.5px;
+
+    }
+
+
+    .hero h1 .typing-line {
+
+        width: max-content;
+
+        max-width: 0;
+
+        font-size: clamp(15px, 5vw, 55px);
+
+        overflow: hidden;
+
+        border-right: 0.08em solid transparent;
+
+        white-space: nowrap;
+
+        text-align: center;
 
     }
 
